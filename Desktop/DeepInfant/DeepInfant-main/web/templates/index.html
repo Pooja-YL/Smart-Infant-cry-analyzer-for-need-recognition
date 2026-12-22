@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}DeepInfant - Predict{% endblock %}
+
+{% block content %}
+  <div class="hero text-center">
+    <div class="container site-container py-4">
+      <img src="/static/logo.svg" alt="DeepInfant" class="logo mb-2" />
+      <h2 class="display-6 text-white fw-bold mb-1">DeepInfant</h2>
+      <p class="text-white-50 small mb-0 lead-muted">Upload or record a baby cry to get a prediction</p>
+    </div>
+  </div>
+
+  <main class="site-container my-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-8">
+        <div id="upload" class="card card-float shadow-sm fade-up">
+          <div class="card-body">
+            <form id="uploadForm" class="mb-3" aria-label="Upload audio">
+              <div class="mb-3">
+                <label for="fileInput" class="form-label">Audio file</label>
+                <input class="form-control" id="fileInput" type="file" accept="audio/*" />
+              </div>
+
+              <div class="d-flex gap-2 mb-3 align-items-center">
+                <button id="uploadBtn" class="btn btn-primary" type="submit"><i class="bi bi-cloud-upload-fill me-2"></i>Upload & Predict</button>
+                <button id="startRec" type="button" class="btn btn-ghost"><i class="bi bi-mic-fill me-1"></i>Record (7s)</button>
+                <button id="stopRec" type="button" class="btn btn-outline-secondary" disabled><i class="bi bi-stop-fill me-1"></i>Stop</button>
+                <div class="ms-auto d-flex align-items-center gap-2">
+                  <span id="recStatus" class="small text-danger d-none">● Recording...</span>
+                  <div class="text-muted small" id="recTimer">00:00</div>
+                </div>
+              </div>
+
+              <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="forcePredict">
+                <label class="form-check-label small text-muted" for="forcePredict">Force prediction (ignore no-cry detector)</label>
+              </div>
+            </form>
+
+            <div class="upload-instructions mb-3" aria-hidden="false">
+              <div class="step"><div class="num">1</div><div><strong>Choose:</strong> Click "Upload & Predict" or press "Record" to capture a 7s sample.</div></div>
+              <div class="step mt-2"><div class="num">2</div><div><strong>Wait:</strong> Upload and processing take a few seconds; you will see progress in the status bar.</div></div>
+              <div class="step mt-2"><div class="num">3</div><div><strong>Result:</strong> A label, confidence and playable audio clip will appear below.</div></div>
+            </div>
+
+            <div id="status" class="status mb-3" aria-live="polite">Ready — choose a file or record</div>
+            <div id="note" class="d-none mb-3"></div>
+            <div id="error" class="d-none mb-3"></div>
+
+            <div id="result" class="d-none">
+              <h5 class="mb-3">Prediction</h5>
+              <div class="mb-2"><span id="labelBadge" class="badge bg-primary">Label</span> <span id="confText" class="ms-2 text-muted small">Confidence</span></div>
+
+              <div class="progress mb-3" style="height:14px;">
+                <div id="confBar" class="progress-bar" role="progressbar" style="width:0%" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+
+              <!-- Remedies Section -->
+              <div id="remediesSection" class="card bg-light border-0 mb-3">
+                <div class="card-body">
+                  <h6 class="card-title mb-3"><i class="bi bi-lightbulb-fill me-2" style="color:#ff9800;"></i>Suggested Remedies:</h6>
+                  <ul id="remediesList" class="list-group list-group-flush">
+                    <!-- Remedies will be inserted here -->
+                  </ul>
+                </div>
+              </div>
+
+              <audio id="player" controls class="w-100 mt-2"></audio>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="how" class="mt-5">
+      <h3 class="fw-bold mb-3">How it works</h3>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <div class="card p-3 text-center">
+            <div class="mb-2"><i class="bi bi-file-earmark-music" style="font-size:28px;color:#0066ff;"></i></div>
+            <h6 class="mb-1">Upload or Record</h6>
+            <p class="small text-muted mb-0">Choose an audio file or record a short clip directly from your browser.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card p-3 text-center">
+            <div class="mb-2"><i class="bi bi-gear" style="font-size:28px;color:#00d4ff;"></i></div>
+            <h6 class="mb-1">Model Analysis</h6>
+            <p class="small text-muted mb-0">Our model analyzes acoustic features and returns a likely reason for the cry.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card p-3 text-center">
+            <div class="mb-2"><i class="bi bi-check2-all" style="font-size:28px;color:#00cc66;"></i></div>
+            <h6 class="mb-1">Clear Results</h6>
+            <p class="small text-muted mb-0">Get a confidence score and play the uploaded clip for verification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples" class="mt-5">
+      <h3 class="fw-bold mb-3">Examples</h3>
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <div class="card p-3 text-center">
+            <div class="mb-2"><img src="/static/icons/hungry.svg" style="height:42px;"/></div>
+            <div class="small text-muted">Hungry</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card p-3 text-center">
+            <div class="mb-2"><img src="/static/icons/tired.svg" style="height:42px;"/></div>
+            <div class="small text-muted">Tired</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card p-3 text-center">
+            <div class="mb-2"><img src="/static/icons/discomfort.svg" style="height:42px;"/></div>
+            <div class="small text-muted">Discomfort</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card p-3 text-center">
+            <div class="mb-2"><img src="/static/icons/burping.svg" style="height:42px;"/></div>
+            <div class="small text-muted">Burping</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

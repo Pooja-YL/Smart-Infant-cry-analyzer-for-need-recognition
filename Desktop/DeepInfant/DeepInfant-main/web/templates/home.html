@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}DeepInfant — Home{% endblock %}
+
+{% block content %}
+  <div class="hero text-center">
+    <div class="container site-container py-5">
+      <img src="/static/logo.svg" alt="DeepInfant" class="logo mb-3" />
+      <h1 class="display-6 text-white fw-bold mb-2">Welcome to DeepInfant</h1>
+      <p class="text-white-50 mb-3">Quickly identify why a baby is crying from a short audio clip — upload or record directly in your browser.</p>
+      <div>
+        <a class="btn btn-cta btn-lg me-2" href="/">Try the Predictor</a>
+        <a class="btn btn-ghost btn-lg" href="/about">Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="site-container my-5">
+    <div class="row">
+      <div class="col-12 col-md-6">
+        <div class="card p-4 mb-3">
+          <h5 class="mb-2">Fast</h5>
+          <p class="text-muted small mb-0">Upload a short clip and get a prediction in seconds.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="card p-4 mb-3">
+          <h5 class="mb-2">Privacy-first</h5>
+          <p class="text-muted small mb-0">All processing happens locally on this machine when possible.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock %}

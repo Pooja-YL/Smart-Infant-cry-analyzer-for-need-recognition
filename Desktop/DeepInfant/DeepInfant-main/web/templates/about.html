@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}About — DeepInfant{% endblock %}
+
+{% block content %}
+<main class="py-5">
+  <div class="container">
+    <h1 class="mb-3">About DeepInfant</h1>
+    <p class="lead">DeepInfant is a demo research model that predicts likely reasons for a baby's cry from short audio samples. It's intended for prototyping and research; not medical advice.</p>
+
+    <section class="mt-4">
+      <h4>How it works</h4>
+      <p class="small text-muted">The model analyzes spectrogram features from the audio and uses a trained classifier to produce predictions. For training details see the <code>TRAINING.md</code> and relevant training scripts in the repository.</p>
+    </section>
+
+    <section class="mt-4">
+      <h4>Run locally</h4>
+      <p class="small text-muted">Start the web server with <code>python run_web.py</code> and open <code>http://127.0.0.1:8000</code>. The app serves the prediction API at <code>POST /predict</code>.</p>
+    </section>
+
+    <section class="mt-4">
+      <h4>Privacy</h4>
+      <p class="small text-muted">Audio stays local to your machine unless you explicitly upload or share it. Use caution when sharing samples.</p>
+    </section>
+
+  </div>
+</main>
+{% endblock %}

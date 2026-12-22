@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv*/
+uploads/
+*.log
+*.pkl
+*.wav
+last_predict_debug.json
+Data/
+processed_dataset/
